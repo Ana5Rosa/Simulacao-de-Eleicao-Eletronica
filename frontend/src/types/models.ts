@@ -35,3 +35,46 @@ export interface Candidato {
   cargo: string;
   eleicaoId: string;
 }
+
+export interface StatusParticipacaoEleicao {
+  eleicaoId: string;
+  cargosVotados: string[];
+}
+
+export interface RespostaVoto {
+  mensagem: string;
+  cargo: string;
+}
+
+export interface CandidatoApurado {
+  candidatoId: string;
+  nome: string;
+  numeroEleitoral: string;
+  partido: string;
+  cargo: string;
+  totalVotos: number;
+}
+
+export interface ResultadoPorCargo {
+  cargo: string;
+  candidatos: CandidatoApurado[];
+}
+
+export interface RespostaAcompanhamento {
+  eleicaoId: string;
+  situacao: StatusEleicao;
+  restritoAoCargo: string | null;
+  resultados: ResultadoPorCargo[];
+}
+
+export interface ResultadoCargoFinal {
+  cargo: string;
+  maisVotado: CandidatoApurado | CandidatoApurado[];
+  candidatos: CandidatoApurado[];
+}
+
+export interface RespostaResultadoFinal {
+  eleicaoId: string;
+  situacao: StatusEleicao;
+  resultadoFinal: ResultadoCargoFinal[];
+}

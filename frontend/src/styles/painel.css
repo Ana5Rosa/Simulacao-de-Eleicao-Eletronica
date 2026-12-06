@@ -1,0 +1,147 @@
+.painel-content {
+  --background: #ffffff;
+}
+
+.painel-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 20px 20px 16px;
+  background: #ffffff;
+}
+
+.painel-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 48px 0;
+  color: #5c5c5c;
+  font-size: 14px;
+}
+
+.painel-secoes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.painel-secao-titulo {
+  color: #4a4a4a;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.painel-secao-box {
+  background-color: #f3f4f6;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-acao-azul,
+.btn-acao-verde,
+.btn-acao-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s;
+}
+
+.btn-acao-azul {
+  background-color: #1e5aa8;
+  color: #ffffff;
+}
+
+.btn-acao-verde {
+  background-color: #42a641;
+  color: #ffffff;
+}
+
+.btn-acao-outline {
+  background-color: #ffffff;
+  color: #1e5aa8;
+  border: 1px solid #bfdbfe;
+}
+
+.btn-acao-azul:disabled,
+.btn-acao-verde:disabled,
+.btn-acao-outline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-atualizar-topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e8f0fb;
+  color: #1e5aa8;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-atualizar-topo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.eleicao-fechada-nota {
+  margin: 4px 0 0;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filtros-cargo-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filtro-cargo-pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.filtro-cargo-pill.ativo {
+  background: #1e5aa8;
+  border-color: #1e5aa8;
+  color: #ffffff;
+}
+
+.resumo-banner-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #1e3a8a;
+  font-size: 13px;
+  line-height: 1.45;
+}

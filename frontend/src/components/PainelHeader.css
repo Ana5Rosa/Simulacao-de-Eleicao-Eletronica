@@ -1,0 +1,95 @@
+.painel-header {
+  margin-bottom: 18px;
+}
+
+.painel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  margin-bottom: 8px;
+}
+
+.painel-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.painel-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.painel-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a4a4a;
+  cursor: pointer;
+}
+
+.painel-back-btn ion-icon {
+  font-size: 22px;
+}
+
+.painel-sair-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #c62828;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.painel-sair-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.painel-titulo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.painel-titulo {
+  color: #1e5aa8;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.painel-perfil-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #e8f0fb;
+  color: #1e5aa8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.painel-subtitulo {
+  color: #5c5c5c;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+}

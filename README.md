@@ -1,6 +1,6 @@
-# 🗳️ Sistema de Simulação de Eleição Eletrônica - Back-End
+# 🗳️ Sistema de Simulação de Eleição Eletrônica
 
-API RESTful desenvolvida em **Node.js**, **TypeScript** e **Neo4j (Banco de Dados Orientado a Grafos)** para simular o ciclo completo de uma eleição eletrônica: administração do pleito, cadastro de participantes, votação com separação dos dados de participação e de voto, acompanhamento em tempo real e apuração final dos resultados.
+Sistema completo de simulação de eleição eletrônica composto por **Back-End** (API RESTful em **Node.js**, **TypeScript** e **Neo4j**) e **Front-End Mobile** (**Ionic React**, **TypeScript**, **Vite** e **Axios**), contemplando administração do pleito, cadastro de participantes, votação com sigilo, acompanhamento em tempo real e apuração final dos resultados.
 
 ---
 
@@ -307,4 +307,108 @@ A API está hospedada no **Render**, utilizando o **Neo4j AuraDB** como banco de
 | Build Command | `npm ci --include=dev && npm run build` |
 | Start Command | `node dist/src/server.js` |
 | Documentação pública | [Swagger UI](https://simulacao-de-eleicao-eletronica.onrender.com/api-docs/) |
+
+---
+
+## 9. Front-End Mobile (Ionic + React)
+
+O aplicativo mobile em `frontend/` consome os endpoints reais da API (sem dados mockados), com controle de acesso por autenticação JWT e interfaces específicas para cada perfil (`ChefeSecao`, `Eleitor` e `Candidato`).
+
+### Tecnologias do Front-End
+* **Ionic React (`@ionic/react` v9)** + **Ionicons**
+* **React 19** + **React Router v6** + **TypeScript 5**
+* **Vite 8** (bundling e servidor de desenvolvimento)
+* **Axios** (com interceptor Bearer JWT em `src/services/api.ts`)
+* **Vitest** + **Testing Library** (testes unitários e de componentes)
+
+### Organização do Front-End (`frontend/src/`)
+```text
+frontend/src/
+├── components/
+│   ├── AppFooter.tsx               # Rodapé institucional e link para Sobre Nós
+│   ├── CargoApuracaoCard.tsx       # Card reutilizável de apuração e destaque de mais votado(s)
+│   ├── ChefeModais.tsx             # Modais de cadastro/edição (Eleição, Eleitor, Candidato)
+│   ├── CustomDatePicker.tsx        # Seletor de data reutilizável
+│   ├── CustomSelect.tsx            # Seletor dropdown reutilizável
+│   ├── EleicaoCard.tsx             # Card reutilizável de eleição com status visual
+│   ├── EstadoMensagem.tsx          # Exibição padronizada de avisos, erros e dados não encontrados
+│   ├── FiltroCargos.tsx            # Filtro horizontal por cargo para acompanhamento/resultado
+│   ├── PainelHeader.tsx            # Cabeçalho reutilizável com voltar, perfil e logout
+│   └── RotaProtegida.tsx           # Proteção de rotas por autenticação e perfil
+├── contexts/
+│   └── AuthContext.tsx             # Autenticação JWT e sessão no localStorage
+├── hooks/
+│   └── useDadosResultadoEleicao.ts # Hook compartilhado de apuração parcial e final
+├── pages/
+│   ├── Home.tsx                    # Tela inicial
+│   ├── Login.tsx                   # Autenticação com redirecionamento por perfil
+│   ├── SobreNos.tsx                # Tela com os nomes dos integrantes do grupo
+│   ├── PainelChefe.tsx             # Gerenciamento de eleições, eleitores e candidatos
+│   ├── PainelEleitor.tsx           # Urna de votação por cargo, progresso e consulta de status
+│   ├── PainelCandidato.tsx         # Visão da candidatura e acesso restrito ao próprio cargo
+│   ├── Acompanhamento.tsx          # Contabilização parcial da votação
+│   └── ResultadoFinal.tsx          # Resultado oficial e candidato(s) mais votado(s) por cargo
+├── services/
+│   ├── api.ts                      # Instância Axios configurável via VITE_API_URL
+│   └── eleicaoService.ts           # Chamadas tipadas aos endpoints da API
+├── styles/
+│   └── painel.css                  # Estilos compartilhados dos painéis e botões
+├── types/
+│   └── models.ts                   # Interfaces e constantes do domínio
+└── utils/
+    └── eleicao.ts                  # Formatação, rotas por perfil e tratamento de erros HTTP
+```
+
+### Como Executar o Front-End
+
+1. Acesse a pasta `frontend` e instale as dependências:
+   ```bash
+   cd frontend
+   npm ci
+   ```
+2. Configure a URL do Back-End criando um arquivo `frontend/.env` a partir de `frontend/.env.example`:
+   ```env
+   # API rodando localmente no computador:
+   VITE_API_URL=http://localhost:3000
+
+   # Ou API hospedada no Render:
+   # VITE_API_URL=https://simulacao-de-eleicao-eletronica.onrender.com
+
+   # Ou IP local da máquina na mesma rede Wi-Fi para testar no celular/APK:
+   # VITE_API_URL=http://192.168.0.15:3000
+   ```
+   Caso `VITE_API_URL` não seja informado, o aplicativo utiliza `http://localhost:3000` por padrão.
+3. Inicie em modo de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+
+### Testes, Build e Lint do Front-End
+```bash
+cd frontend
+npm run test:unit   # Executa os testes unitários e de componentes (Vitest)
+npm run build       # Compila TypeScript e gera o bundle em frontend/dist
+npm run typecheck:e2e
+```
+
+### Gerando o APK Android (Capacitor)
+Caso ainda não tenha inicializado o Capacitor Android no projeto (`frontend/android/`):
+1. Configure `VITE_API_URL` em `frontend/.env` apontando para uma URL acessível pelo celular (URL do Render ou IP da máquina na rede Wi-Fi).
+2. Instale e inicialize o Capacitor Android em `frontend/` (uma única vez):
+   ```bash
+   cd frontend
+   npm install @capacitor/core @capacitor/cli @capacitor/android
+   npx cap init "Eleição Online" "br.unirio.eleicao" --web-dir dist
+   npx cap add android
+   ```
+3. Gere o build web e sincronize com o projeto Android:
+   ```bash
+   npm run build
+   npx cap sync android
+   ```
+4. Gere o APK via Android Studio (`npx cap open android`) ou pelo Gradle dentro de `frontend/android/`:
+   ```bash
+   ./gradlew assembleDebug
+   ```
+   O arquivo gerado ficará em `frontend/android/app/build/outputs/apk/debug/app-debug.apk`.
 

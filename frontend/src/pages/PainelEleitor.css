@@ -1,0 +1,223 @@
+.eleitor-lista-eleicoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eleitor-progresso-card {
+  background: #e8f0fb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eleitor-progresso-texto {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eleitor-progresso-barra-bg {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  overflow: hidden;
+}
+
+.eleitor-progresso-barra-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #42a641;
+  transition: width 0.25s ease;
+}
+
+.cargos-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.cargo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cargo-chip.ativo {
+  border-color: #1e5aa8;
+  background: #1e5aa8;
+  color: #ffffff;
+}
+
+.cargo-chip.votado {
+  border-color: #42a641;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cargo-chip.ativo.votado {
+  border-color: #166534;
+  background: #42a641;
+  color: #ffffff;
+}
+
+.urna-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.urna-cargo-titulo {
+  margin: 0;
+  color: #1e5aa8;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.urna-instrucao {
+  margin: 0;
+  color: #5c5c5c;
+  font-size: 13px;
+}
+
+.candidatos-urna-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.candidato-urna-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.candidato-urna-card.selecionado {
+  border-color: #1e5aa8;
+  background: #eff6ff;
+}
+
+.candidato-numero-badge {
+  min-width: 54px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #1e5aa8;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.candidato-urna-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.candidato-urna-nome {
+  margin: 0 0 2px;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.candidato-urna-partido {
+  margin: 0;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.candidato-check-icon {
+  font-size: 22px;
+  color: #1e5aa8;
+  flex-shrink: 0;
+}
+
+.voto-confirmado-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voto-confirmado-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #166534;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.voto-confirmado-topo ion-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.voto-confirmado-texto {
+  margin: 0;
+  color: #14532d;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.btn-confirmar-voto {
+  width: 100%;
+  height: 48px;
+  background-color: #42a641;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-confirmar-voto:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.eleicao-fechada-nota {
+  margin: 4px 0 0;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+}

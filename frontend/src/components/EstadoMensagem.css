@@ -1,0 +1,56 @@
+.estado-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #f3f4f6;
+  border-radius: 14px;
+  padding: 24px 18px;
+  gap: 10px;
+}
+
+.estado-card.estado-erro {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.estado-card.estado-aviso {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+}
+
+.estado-icone {
+  font-size: 36px;
+  color: #1e5aa8;
+}
+
+.estado-erro .estado-icone {
+  color: #b91c1c;
+}
+
+.estado-aviso .estado-icone {
+  color: #d97706;
+}
+
+.estado-titulo {
+  margin: 0;
+  color: #334155;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.estado-descricao {
+  margin: 0;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 360px;
+}
+
+.estado-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}

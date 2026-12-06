@@ -1,0 +1,199 @@
+.apuracao-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apuracao-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+.apuracao-cargo {
+  margin: 0;
+  color: #1e5aa8;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.apuracao-total-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.vencedor-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.vencedor-banner.empate {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.vencedor-banner.sem-votos {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+.vencedor-icone {
+  font-size: 22px;
+  color: #166534;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.vencedor-banner.empate .vencedor-icone {
+  color: #b45309;
+}
+
+.vencedor-label {
+  margin: 0 0 2px;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.vencedor-banner.empate .vencedor-label {
+  color: #92400e;
+}
+
+.vencedor-texto {
+  margin: 0;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.apuracao-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.apuracao-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.apuracao-item.destaque {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.apuracao-item-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.apuracao-identidade {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.apuracao-posicao {
+  font-size: 12px;
+  font-weight: 800;
+  color: #6b7280;
+  min-width: 22px;
+}
+
+.apuracao-numero {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #1e5aa8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.apuracao-nome-grupo {
+  min-width: 0;
+}
+
+.apuracao-nome {
+  margin: 0;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.apuracao-partido {
+  margin: 0;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.apuracao-votos-info {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.apuracao-votos-qtd {
+  margin: 0;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.apuracao-votos-pct {
+  margin: 0;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.apuracao-barra-bg {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.apuracao-barra-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #1e5aa8;
+  transition: width 0.25s ease;
+}
+
+.apuracao-item.destaque .apuracao-barra-fill {
+  background: #42a641;
+}
+
+.apuracao-vazia {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
