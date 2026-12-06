@@ -1,0 +1,111 @@
+.cselect-container {
+    position: relative;
+    width: 100%;
+}
+
+.cselect-container.desabilitado {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Variante padrão para formulários (Turno, Cargo, Eleição) */
+.cselect-form .cselect-trigger {
+    width: 100%;
+    height: 50px;
+    background-color: #f3f4f6;
+    border: none;
+    border-radius: 10px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* Variante compacta para Mês e Ano dentro do calendário */
+.cselect-compact {
+    width: auto;
+}
+
+.cselect-compact .cselect-trigger {
+    height: 32px;
+    background-color: #e9ecf0;
+    border: none;
+    border-radius: 8px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+}
+
+.cselect-valor {
+    color: #333333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cselect-placeholder {
+    color: #6b7280;
+}
+
+.cselect-icon {
+    font-size: 16px;
+    color: #5c6b7a;
+    flex-shrink: 0;
+}
+
+/* Lista suspensa boleada e cinza claro */
+.cselect-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    min-width: 90px;
+    max-height: 210px;
+    overflow-y: auto;
+    background-color: #f3f4f6;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cselect-option {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.cselect-compact .cselect-option {
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.cselect-option:active,
+.cselect-option:hover {
+    background-color: #e5e7eb;
+}
+
+.cselect-option.selecionada {
+    background-color: #1e5aa8;
+    color: #ffffff;
+    font-weight: 600;
+}

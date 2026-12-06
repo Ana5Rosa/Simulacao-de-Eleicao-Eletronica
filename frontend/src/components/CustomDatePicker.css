@@ -1,0 +1,145 @@
+.datepicker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.datepicker-valor {
+  color: #333333;
+}
+
+.datepicker-placeholder {
+  color: #6b7280;
+}
+
+.datepicker-icon {
+  font-size: 20px;
+  color: #4a4a4a;
+}
+
+.datepicker-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.datepicker-card {
+  width: 100%;
+  max-width: 330px;
+  background-color: #f6f7f9;
+  border-radius: 18px;
+  padding: 20px 18px 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.datepicker-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.datepicker-arrow {
+  background: none;
+  border: none;
+  color: #4a4a4a;
+  font-size: 16px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.datepicker-arrow:active {
+  background-color: #e5e7eb;
+}
+
+.datepicker-select {
+  background: transparent;
+  border: none;
+  color: #4a4a4a;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 2px;
+  cursor: pointer;
+  outline: none;
+}
+
+.datepicker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.datepicker-weekday {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  padding: 6px 0;
+}
+
+.datepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  justify-items: center;
+}
+
+.datepicker-day {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.datepicker-day.outro-mes {
+  color: #9ca3af;
+}
+
+.datepicker-day.selecionado {
+  background-color: #1e5aa8;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.datepicker-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 16px;
+  padding-right: 6px;
+}
+
+.datepicker-action {
+  background: none;
+  border: none;
+  color: #1e5aa8;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 8px;
+  cursor: pointer;
+}

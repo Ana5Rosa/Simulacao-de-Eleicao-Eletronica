@@ -16,6 +16,7 @@ const Login: React.FC = () => {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
 
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErro(null);
@@ -79,26 +80,27 @@ const Login: React.FC = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="senha">
-                  Senha:
-                </label>
+                <label className="form-label">Senha:</label>
                 <div className="password-wrapper">
                   <input
-                    id="senha"
                     type={mostrarSenha ? 'text' : 'password'}
-                    className="form-input password-input"
-                    placeholder="Digite sua senha aqui"
+                    className="form-input form-input-password"
+                    placeholder="Digite sua senha"
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
-                    autoComplete="current-password"
+                    required
                   />
                   <button
                     type="button"
-                    className="eye-button"
+                    className="password-toggle-btn"
                     onClick={() => setMostrarSenha((prev) => !prev)}
                     aria-label="Mostrar ou ocultar senha"
                   >
-                    <IonIcon icon={mostrarSenha ? eyeOutline : eyeOffOutline} />
+                    <img
+                      src="/assets/eye-password-hide.png"
+                      alt="Ocultar senha"
+                      className={`password-toggle-icon ${mostrarSenha ? 'ativo' : ''}`}
+                    />
                   </button>
                 </div>
               </div>

@@ -9,7 +9,7 @@ export function emailValido(valor: unknown): string {
 }
 export function senhaValida(valor: unknown): string {
   if (typeof valor !== 'string' || valor.length < 8 || Buffer.byteLength(valor, 'utf8') > 72 || !valor.trim()) {
-    throw new Error('A senha deve ter pelo menos 8 caracteres e no máximo 72 bytes.');
+    throw new Error('A senha é muito curta ou longa demais. Informe uma senha com pelo menos 8 caracteres (máximo de 72).');
   }
   return valor;
 }

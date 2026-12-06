@@ -1,0 +1,325 @@
+.chefe-content {
+  --background: #ffffff;
+}
+
+.chefe-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 20px 20px 16px;
+  background: #ffffff;
+}
+
+/* Botão Sair com alto contraste */
+.chefe-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.btn-sair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #c62828;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.btn-sair ion-icon {
+  font-size: 18px;
+}
+
+.btn-sair-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.chefe-greeting {
+  color: #1e5aa8;
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 22px;
+}
+
+.chefe-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.chefe-secoes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.secao-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.secao-titulo {
+  color: #4a4a4a;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.btn-cadastrar-link {
+  background: none;
+  border: none;
+  color: #1e5aa8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 0;
+  white-space: nowrap;
+}
+
+.secao-box {
+  background-color: #f3f4f6;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.empty-text {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 14px 4px;
+}
+
+/* Barra de busca local */
+.busca-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-buscar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #1e5aa8;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.busca-input {
+  width: 100%;
+  height: 36px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #333333;
+  outline: none;
+}
+
+/* Carrossel horizontal de cards */
+.cards-carrossel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-snap-type: x proximity;
+}
+
+.item-card {
+  position: relative;
+  display: flex;
+  min-width: 225px;
+  max-width: 245px;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  text-align: left;
+  border: none;
+  padding: 0;
+}
+
+.item-card-clicavel {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.item-card-clicavel:active {
+  transform: scale(0.98);
+}
+
+/* Cores semânticas da barra lateral */
+.card-barra {
+  width: 5px;
+  flex-shrink: 0;
+}
+
+.barra-verde {
+  background-color: #42a641;
+}
+
+.barra-ambar {
+  background-color: #d97706;
+}
+
+.barra-cinza {
+  background-color: #6b7280;
+}
+
+.barra-azul {
+  background-color: #1e5aa8;
+}
+
+.card-corpo {
+  flex: 1;
+  padding: 10px 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.card-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.card-titulo {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.card-menu-btn {
+  background: none;
+  border: none;
+  color: #1e5aa8;
+  font-size: 18px;
+  padding: 0 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.card-linha {
+  color: #4b5563;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* Rótulo de ação no rodapé do card de Acompanhamento/Resultados */
+.card-acao-rodape {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rodape-verde {
+  color: #42a641;
+}
+
+.rodape-azul {
+  color: #1e5aa8;
+}
+
+/* Overlay de ações rápidas (fiel à tela de edição) */
+.card-acoes-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+}
+
+.acao-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.acao-btn ion-icon {
+  font-size: 20px;
+}
+
+.acao-editar {
+  background-color: #1e5aa8;
+}
+
+.acao-abrir {
+  background-color: #42a641;
+}
+
+.acao-excluir {
+  background-color: #b91c1c;
+}
+
+/* Estilos do Modal */
+.chefe-modal-content {
+  --background: #ffffff;
+}
+
+.chefe-modal-wrapper {
+  padding: 24px;
+}
+
+.chefe-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.chefe-modal-title {
+  color: #1e5aa8;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.chefe-modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #4a4a4a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}

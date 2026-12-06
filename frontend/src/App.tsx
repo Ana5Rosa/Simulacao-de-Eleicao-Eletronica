@@ -18,6 +18,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import SobreNos from './pages/SobreNos';
+import PainelChefe from './pages/PainelChefe';
 
 setupIonicReact();
 
@@ -30,10 +31,24 @@ const App: React.FC = () => (
             <Route path="/home" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/sobre" element={<SobreNos />} />
+            <Route path="/chefe" element={<PainelChefe />} />
+            <Route
+              path="/eleitor"
+              element={<div style={{ padding: 24 }}>Logado como Eleitor!</div>}
+            />
+            <Route
+              path="/candidato"
+              element={<div style={{ padding: 24 }}>Logado como Candidato!</div>}
+            />
+            <Route
+              path="/acompanhamento/:eleicaoId"
+              element={<div style={{ padding: 24 }}>Tela de Acompanhamento Parcial (em breve)</div>}
+            />
+            <Route
+              path="/resultado/:eleicaoId"
+              element={<div style={{ padding: 24 }}>Tela de Resultado Final (em breve)</div>}
+            />
             <Route path="/" element={<Navigate to="/home" replace />} />
-            <Route path="/chefe" element={<div style={{ padding: 24 }}>Logado como Chefe da Seção!</div>} />
-            <Route path="/eleitor" element={<div style={{ padding: 24 }}>Logado como Eleitor!</div>} />
-            <Route path="/candidato" element={<div style={{ padding: 24 }}>Logado como Candidato!</div>} />
           </Routes>
         </IonRouterOutlet>
       </IonReactRouter>
