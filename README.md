@@ -392,8 +392,10 @@ npm run typecheck:e2e
 ```
 
 ### Gerando o APK Android (Capacitor)
-O projeto já está configurado com **Capacitor Android** (`frontend/capacitor.config.ts` e `frontend/android/`, incluindo suporte a tráfego HTTP local via `cleartext: true` e `network_security_config.xml`).
-1. Configure `VITE_API_URL` em `frontend/.env` apontando para uma URL acessível pelo celular (URL do Render ou IP da máquina na rede Wi-Fi, ex.: `http://192.168.1.7:3000`).
+O projeto já está configurado com **Capacitor Android** (`frontend/capacitor.config.ts` e `frontend/android/`, incluindo suporte a tráfego HTTP local via `cleartext: true` e `network_security_config.xml`), e uma versão compilada encontra-se disponível em `apk/eleicao-online.apk` (configurada para `http://192.168.1.7:3000`).
+
+Caso precise gerar o APK novamente para outro IP na rede local ou para o Render:
+1. Configure `VITE_API_URL` em `frontend/.env` (ou via variável de ambiente) apontando para uma URL acessível pelo celular (URL do Render ou IP da máquina na rede Wi-Fi, ex.: `http://192.168.1.7:3000`).
 2. Gere o build web e sincronize com o projeto Android:
    ```bash
    cd frontend
@@ -404,5 +406,5 @@ O projeto já está configurado com **Capacitor Android** (`frontend/capacitor.c
    ```bash
    ./gradlew assembleDebug
    ```
-   O arquivo gerado ficará em `frontend/android/app/build/outputs/apk/debug/app-debug.apk`.
+   O arquivo gerado ficará em `frontend/android/app/build/outputs/apk/debug/app-debug.apk` (que pode ser copiado para `apk/eleicao-online.apk`).
 
