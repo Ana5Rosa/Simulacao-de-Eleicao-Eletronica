@@ -392,7 +392,7 @@ npm run typecheck:e2e
 ```
 
 ### Gerando o APK Android (Capacitor)
-O projeto já está configurado com **Capacitor Android** (`frontend/capacitor.config.ts` e `frontend/android/`, incluindo suporte a tráfego HTTP local via `cleartext: true` e `network_security_config.xml`), e uma versão compilada encontra-se disponível em `apk/eleicao-online.apk` (configurada para `http://192.168.1.7:3000`).
+O projeto já está configurado com **Capacitor Android** (`frontend/capacitor.config.ts` e `frontend/android/`, incluindo suporte a tráfego HTTP local via `cleartext: true` e `network_security_config.xml`), e uma versão compilada encontra-se disponível em `apk/eleicao-online.apk` (configurada para `https://simulacao-de-eleicao-eletronica.onrender.com`).
 
 Caso precise gerar o APK novamente para outro IP na rede local ou para o Render:
 1. Configure `VITE_API_URL` em `frontend/.env` (ou via variável de ambiente) apontando para uma URL acessível pelo celular (URL do Render ou IP da máquina na rede Wi-Fi, ex.: `http://192.168.1.7:3000`).
