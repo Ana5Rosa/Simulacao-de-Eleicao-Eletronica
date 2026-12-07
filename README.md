@@ -392,21 +392,15 @@ npm run typecheck:e2e
 ```
 
 ### Gerando o APK Android (Capacitor)
-Caso ainda não tenha inicializado o Capacitor Android no projeto (`frontend/android/`):
-1. Configure `VITE_API_URL` em `frontend/.env` apontando para uma URL acessível pelo celular (URL do Render ou IP da máquina na rede Wi-Fi).
-2. Instale e inicialize o Capacitor Android em `frontend/` (uma única vez):
+O projeto já está configurado com **Capacitor Android** (`frontend/capacitor.config.ts` e `frontend/android/`, incluindo suporte a tráfego HTTP local via `cleartext: true` e `network_security_config.xml`).
+1. Configure `VITE_API_URL` em `frontend/.env` apontando para uma URL acessível pelo celular (URL do Render ou IP da máquina na rede Wi-Fi, ex.: `http://192.168.1.7:3000`).
+2. Gere o build web e sincronize com o projeto Android:
    ```bash
    cd frontend
-   npm install @capacitor/core @capacitor/cli @capacitor/android
-   npx cap init "Eleição Online" "br.unirio.eleicao" --web-dir dist
-   npx cap add android
-   ```
-3. Gere o build web e sincronize com o projeto Android:
-   ```bash
    npm run build
    npx cap sync android
    ```
-4. Gere o APK via Android Studio (`npx cap open android`) ou pelo Gradle dentro de `frontend/android/`:
+3. Gere o APK via Android Studio (`npx cap open android`) ou pelo Gradle dentro de `frontend/android/`:
    ```bash
    ./gradlew assembleDebug
    ```

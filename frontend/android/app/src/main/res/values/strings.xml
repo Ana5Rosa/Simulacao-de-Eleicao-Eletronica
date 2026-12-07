@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Eleição Online</string>
+    <string name="title_activity_main">Eleição Online</string>
+    <string name="package_name">br.unirio.eleicao</string>
+    <string name="custom_url_scheme">br.unirio.eleicao</string>
+</resources>

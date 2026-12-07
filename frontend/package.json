@@ -18,6 +18,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
     "@ionic/react": "^9.0.0",
     "@ionic/react-router": "^9.0.0",
     "axios": "^1.22.0",
@@ -28,6 +30,7 @@
     "react-router-dom": "^6.30.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@playwright/test": "^1.64.1",
