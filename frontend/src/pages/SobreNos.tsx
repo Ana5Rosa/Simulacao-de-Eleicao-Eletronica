@@ -1,14 +1,16 @@
-import React from 'react';
 import { IonContent, IonIcon, IonPage } from '@ionic/react';
 import { arrowBackOutline, checkmarkOutline } from 'ionicons/icons';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
+
 import AppFooter from '../components/AppFooter';
+
 import './SobreNos.css';
 
 const INTEGRANTES = [
   'Ana Claudia Pedrosa Rosa',
-  'Paula',
-  'Maria Paula',
+  'Paula Rodrigues Gaudencio',
+  'Maria Paula Pereira dos Santos',
   'Rayanne',
 ];
 
@@ -20,20 +22,15 @@ const SobreNos: React.FC = () => {
       <IonContent fullscreen className="sobre-content">
         <div className="page-wrapper">
           <div>
-            <button
-              type="button"
-              className="back-button"
-              onClick={() => navigate(-1)}
-              aria-label="Voltar"
-            >
+            <button type="button" className="back-button" onClick={() => navigate(-1)} aria-label="Voltar">
               <IonIcon icon={arrowBackOutline} />
             </button>
 
             <h1 className="page-title">Sobre Nós</h1>
 
             <p className="sobre-descricao">
-              Este aplicativo é um trabalho para a disciplina Engenharia de Software 2 do
-              Bacharelado em Sistemas de Informação da UNIRIO e foi realizado pelas alunas:
+              Este aplicativo é um trabalho para a disciplina Engenharia de Software 2 do Bacharelado em Sistemas de
+              Informação da UNIRIO e foi realizado pelas alunas:
             </p>
 
             <div className="integrantes-lista">
