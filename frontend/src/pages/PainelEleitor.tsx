@@ -13,6 +13,7 @@ import {
   checkmarkCircle,
   checkmarkCircleOutline,
   radioButtonOffOutline,
+  searchOutline,
   statsChartOutline,
   trophyOutline,
 } from 'ionicons/icons';
@@ -37,6 +38,16 @@ import { ehErroAutenticacao, extrairMensagemErroApi, formatarTituloEleicao } fro
 import '../styles/painel.css';
 import './PainelEleitor.css';
 
+const escolherCargoInicial = (listaCandidatos: Candidato[], jaVotados: string[]): string => {
+  const primeiroPendente = CARGOS_OFICIAIS.find(
+    (cargo) => !jaVotados.includes(cargo) && listaCandidatos.some((c) => c.cargo === cargo),
+  );
+  if (primeiroPendente) return primeiroPendente;
+
+  const primeiroComCandidato = CARGOS_OFICIAIS.find((cargo) => listaCandidatos.some((c) => c.cargo === cargo));
+  return primeiroComCandidato || CARGOS_OFICIAIS[0];
+};
+
 const PainelEleitor: React.FC = () => {
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();
@@ -47,6 +58,7 @@ const PainelEleitor: React.FC = () => {
   const [cargosVotados, setCargosVotados] = useState<string[]>([]);
   const [cargoSelecionado, setCargoSelecionado] = useState<string>(CARGOS_OFICIAIS[0]);
   const [candidatoSelecionado, setCandidatoSelecionado] = useState<Candidato | null>(null);
+  const [termoBusca, setTermoBusca] = useState('');
 
   const [carregando, setCarregando] = useState(true);
   const [carregandoUrna, setCarregandoUrna] = useState(false);
@@ -68,6 +80,9 @@ const PainelEleitor: React.FC = () => {
       ]);
       setCandidatos(listaCandidatos);
       setCargosVotados(statusVotacao.cargosVotados);
+      if (!listaCandidatos.some((c) => c.cargo === cargoSelecionado)) {
+        setCargoSelecionado(escolherCargoInicial(listaCandidatos, statusVotacao.cargosVotados));
+      }
     } catch (err: unknown) {
       if (ehErroAutenticacao(err)) {
         logout();
@@ -131,6 +146,7 @@ const PainelEleitor: React.FC = () => {
           if (!ativo) return;
           setCandidatos(listaCandidatos);
           setCargosVotados(statusVotacao.cargosVotados);
+          setCargoSelecionado(escolherCargoInicial(listaCandidatos, statusVotacao.cargosVotados));
         }
       } catch (err: unknown) {
         if (!ativo) return;
@@ -165,6 +181,7 @@ const PainelEleitor: React.FC = () => {
   const handleSelecionarCargo = (cargo: string) => {
     setCargoSelecionado(cargo);
     setCandidatoSelecionado(null);
+    setTermoBusca('');
   };
 
   const confirmarVoto = async () => {
@@ -209,6 +226,15 @@ const PainelEleitor: React.FC = () => {
     totalCargosDisponiveis > 0 ? Math.round((totalVotadosDisponiveis / totalCargosDisponiveis) * 100) : 0;
 
   const candidatosDoCargo = candidatos.filter((c) => c.cargo === cargoSelecionado);
+  const termoLimpo = termoBusca.trim().toLowerCase();
+  const candidatosFiltrados = termoLimpo
+    ? candidatosDoCargo.filter(
+        (c) =>
+          c.nome.toLowerCase().includes(termoLimpo) ||
+          c.numeroEleitoral.toLowerCase().includes(termoLimpo) ||
+          c.partido.toLowerCase().includes(termoLimpo),
+      )
+    : candidatosDoCargo;
   const jaVotouNoCargo = cargosVotados.includes(cargoSelecionado);
   const proximoCargoPendente = cargosComCandidatos.find(
     (cargo) => cargo !== cargoSelecionado && !cargosVotados.includes(cargo),
@@ -405,30 +431,50 @@ const PainelEleitor: React.FC = () => {
                                         Selecione um candidato abaixo e confirme seu voto:
                                       </p>
 
-                                      <div className="candidatos-urna-lista">
-                                        {candidatosDoCargo.map((cand) => {
-                                          const selecionado = candidatoSelecionado?.id === cand.id;
-                                          return (
-                                            <button
-                                              key={cand.id}
-                                              type="button"
-                                              aria-pressed={selecionado}
-                                              className={`candidato-urna-card ${selecionado ? 'selecionado' : ''}`}
-                                              onClick={() => setCandidatoSelecionado(cand)}
-                                            >
-                                              <span className="candidato-numero-badge">{cand.numeroEleitoral}</span>
-                                              <div className="candidato-urna-info">
-                                                <p className="candidato-urna-nome">{cand.nome}</p>
-                                                <p className="candidato-urna-partido">Partido: {cand.partido}</p>
-                                              </div>
-                                              <IonIcon
-                                                icon={selecionado ? checkmarkCircle : radioButtonOffOutline}
-                                                className="candidato-check-icon"
-                                              />
-                                            </button>
-                                          );
-                                        })}
+                                      <div className="urna-busca-wrapper">
+                                        <IonIcon icon={searchOutline} className="urna-busca-icon" />
+                                        <input
+                                          type="text"
+                                          className="urna-busca-input"
+                                          placeholder="Buscar candidato por nome, número ou partido..."
+                                          aria-label="Buscar candidato"
+                                          value={termoBusca}
+                                          onChange={(e) => setTermoBusca(e.target.value)}
+                                        />
                                       </div>
+
+                                      {candidatosFiltrados.length === 0 ? (
+                                        <EstadoMensagem
+                                          tipo="info"
+                                          titulo="Nenhum candidato encontrado"
+                                          descricao={`Nenhum candidato corresponde à busca "${termoBusca.trim()}".`}
+                                        />
+                                      ) : (
+                                        <div className="candidatos-urna-lista">
+                                          {candidatosFiltrados.map((cand) => {
+                                            const selecionado = candidatoSelecionado?.id === cand.id;
+                                            return (
+                                              <button
+                                                key={cand.id}
+                                                type="button"
+                                                aria-pressed={selecionado}
+                                                className={`candidato-urna-card ${selecionado ? 'selecionado' : ''}`}
+                                                onClick={() => setCandidatoSelecionado(cand)}
+                                              >
+                                                <span className="candidato-numero-badge">{cand.numeroEleitoral}</span>
+                                                <div className="candidato-urna-info">
+                                                  <p className="candidato-urna-nome">{cand.nome}</p>
+                                                  <p className="candidato-urna-partido">Partido: {cand.partido}</p>
+                                                </div>
+                                                <IonIcon
+                                                  icon={selecionado ? checkmarkCircle : radioButtonOffOutline}
+                                                  className="candidato-check-icon"
+                                                />
+                                              </button>
+                                            );
+                                          })}
+                                        </div>
+                                      )}
 
                                       <button
                                         type="button"

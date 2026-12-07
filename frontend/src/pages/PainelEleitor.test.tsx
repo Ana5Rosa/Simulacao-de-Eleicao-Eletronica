@@ -185,4 +185,34 @@ describe('PainelEleitor', () => {
     expect(await screen.findByText('Falha ao carregar dados')).toBeInTheDocument();
     expect(screen.getByText(/Não foi possível conectar ao servidor/i)).toBeInTheDocument();
   });
+
+  test('seleciona automaticamente cargo com candidato e permite filtrar por busca', async () => {
+    vi.mocked(listarEleicoes).mockResolvedValue([eleicaoAberta]);
+    vi.mocked(listarCandidatos).mockResolvedValue([
+      {
+        ...candidatoEstadual,
+        id: 'cand-pres',
+        nome: 'Helena Presidente',
+        numeroEleitoral: '99',
+        cargo: 'Presidente da República',
+      },
+    ]);
+    vi.mocked(consultarMeusStatusVotacao).mockResolvedValue({
+      eleicaoId: 'el-aberta',
+      cargosVotados: [],
+    });
+
+    render(
+      <MemoryRouter>
+        <PainelEleitor />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText('Helena Presidente')).toBeInTheDocument();
+
+    const campoBusca = screen.getByLabelText('Buscar candidato');
+    fireEvent.change(campoBusca, { target: { value: 'inexistente' } });
+
+    expect(screen.getByText('Nenhum candidato encontrado')).toBeInTheDocument();
+  });
 });
