@@ -11,7 +11,7 @@ const INTEGRANTES = [
   'Ana Claudia Pedrosa Rosa',
   'Paula Rodrigues Gaudencio',
   'Maria Paula Pereira dos Santos',
-  'Rayanne',
+  'Rayanne Adjene Gonçalves de Souza',
 ];
 
 const SobreNos: React.FC = () => {
